@@ -19,5 +19,15 @@ namespace SiteEducation.Controllers
 
             return RedirectToAction("Index");
         }
+        public IActionResult Subtract(int productId)
+        {
+            cartRepository.Subtract(productId, Constants.UserId);
+            return RedirectToAction("Index");
+        }
+        public IActionResult Clear()
+        {
+            cartRepository.Clear(Constants.UserId);
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
