@@ -4,14 +4,14 @@ namespace SiteEducation.Repositories
 {
     public class CartsRepository
     {
-        private static readonly List<Cart> _carts = [];
+        private readonly List<Cart> _carts = [];
 
-        internal static Cart? TryGetByUserId(string userId)
+        internal  Cart? TryGetByUserId(string userId)
         {
             return _carts.FirstOrDefault(cart => cart.UserId == userId);
         }
 
-        internal static void Add(Product product, string userId)
+        internal  void Add(Product product, string userId)
         {
             var existingCart = TryGetByUserId(userId);
             if (existingCart == null)
