@@ -2,12 +2,12 @@
 
 namespace SiteEducation.Repositories
 
-{  
-    public class ProductsRepository
+{
+    public class InMemoryProductsRepository : IProductsRepository
     {
-        public  int _instanceCounter = 0;
+        public int _instanceCounter = 0;
         private readonly List<Product> _products;
-        public ProductsRepository()
+        public InMemoryProductsRepository()
         {
             _products =
             [
@@ -17,13 +17,13 @@ namespace SiteEducation.Repositories
                 new Product(++_instanceCounter, "Товар 4", 4000, "описание 4")
             ];
         }
-        public  List<Product> GetAll => _products;
-        public  Product? TryGetById(int id)
+        public List<Product> GetAll => _products;
+        public Product? TryGetById(int id)
         {
             return _products.FirstOrDefault(product => product.Id == id);
         }
 
-        internal  void Add(string name, decimal cost, string description)
+        public void Add(string name, decimal cost, string description)
         {
             var Product = new Product(++_instanceCounter, name, cost, description);
             _products.Add(Product);

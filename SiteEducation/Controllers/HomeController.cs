@@ -7,18 +7,11 @@ using SiteEducation.Repositories;
 
 namespace SiteEducation.Controllers
 {
-    public class HomeController : Controller
+    public class HomeController(IProductsRepository productsRepository) : Controller
     {
-        private readonly ProductsRepository _productsRepository;
-
-        public HomeController(ProductsRepository productsRepository)
-        {
-            _productsRepository = productsRepository;
-        }
-
         public IActionResult Index()
         {
-            var products = _productsRepository.GetAll;
+            var products = productsRepository.GetAll;
 
             return View(products);
         }

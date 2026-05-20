@@ -3,27 +3,19 @@ using SiteEducation.Repositories;
 
 namespace SiteEducation.Controllers
 {
-    public class CartController : Controller
+    public class CartController(ICartsRepository cartRepository, IProductsRepository productsRepository) : Controller
     {
-        private readonly CartsRepository _cartRepository;
-        private readonly ProductsRepository _productsRepository;
-
-        public CartController(CartsRepository cartRepository, ProductsRepository productsRepository)
-        {
-            _cartRepository = cartRepository;
-            _productsRepository = productsRepository;
-        }
         public IActionResult Index()
         {
-            var cart = _cartRepository.TryGetByUserId(Constants.UserId);
+            var cart = cartRepository.TryGetByUserId(Constants.UserId);
             return View(cart);
         }
         public IActionResult Add(int productId)
         {
-            var product = _productsRepository.TryGetById(productId);
+            var product = productsRepository.TryGetById(productId);
 
             if (product != null)
-                _cartRepository.Add(product, Constants.UserId);
+                cartRepository.Add(product, Constants.UserId);
 
             return RedirectToAction("Index");
         }

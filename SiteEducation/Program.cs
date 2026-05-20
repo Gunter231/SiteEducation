@@ -11,8 +11,8 @@ namespace SiteEducation
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
-            builder.Services.AddSingleton<ProductsRepository>();
-            builder.Services.AddSingleton<CartsRepository>();
+            builder.Services.AddSingleton<IProductsRepository, InMemoryProductsRepository>();
+            builder.Services.AddSingleton<ICartsRepository, InMemoryCartsRepository>(); 
 
             var app = builder.Build();
 

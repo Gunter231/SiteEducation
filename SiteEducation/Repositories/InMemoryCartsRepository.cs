@@ -2,16 +2,16 @@
 
 namespace SiteEducation.Repositories
 {
-    public class CartsRepository
+    public class InMemoryCartsRepository : ICartsRepository
     {
         private readonly List<Cart> _carts = [];
 
-        internal  Cart? TryGetByUserId(string userId)
+        public Cart? TryGetByUserId(string userId)
         {
             return _carts.FirstOrDefault(cart => cart.UserId == userId);
         }
 
-        internal  void Add(Product product, string userId)
+        public void Add(Product product, string userId)
         {
             var existingCart = TryGetByUserId(userId);
             if (existingCart == null)
@@ -26,7 +26,7 @@ namespace SiteEducation.Repositories
                             Id = Guid.NewGuid(),
                             Product = product,
                             Quantity = 1
-                        }       
+                        }
                     ]
                 };
                 _carts.Add(existingCart);
