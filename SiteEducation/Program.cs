@@ -12,8 +12,8 @@ namespace SiteEducation
             builder.Services.AddControllersWithViews();
 
             builder.Services.AddSingleton<IProductsRepository, InMemoryProductsRepository>();
-            builder.Services.AddSingleton<ICartsRepository, InMemoryCartsRepository>(); 
-
+            builder.Services.AddSingleton<ICartsRepository, InMemoryCartsRepository>();
+            builder.Services.AddSingleton<IOrdersRepository, OrdersRepository>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
