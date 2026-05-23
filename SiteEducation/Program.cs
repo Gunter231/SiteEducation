@@ -14,6 +14,7 @@ namespace SiteEducation
             builder.Services.AddSingleton<IProductsRepository, InMemoryProductsRepository>();
             builder.Services.AddSingleton<ICartsRepository, InMemoryCartsRepository>();
             builder.Services.AddSingleton<IOrdersRepository, OrdersRepository>();
+            builder.Services.AddSingleton<IFavoritesRepository, InMemoryFavoritesRepository>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -25,6 +26,7 @@ namespace SiteEducation
             }
 
             app.UseHttpsRedirection();
+            app.UseStaticFiles();
             app.UseRouting();
 
             app.UseAuthorization();
