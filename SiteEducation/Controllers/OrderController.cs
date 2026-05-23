@@ -10,9 +10,10 @@ namespace SiteEducation.Controllers
         {
             var cart = cartsRepository.TryGetByUserId(Constants.UserId);
             return View(cart);
+            
         }
 
-
+        [HttpPost]
         public IActionResult Buy()
         {
             var cart = cartsRepository.TryGetByUserId(Constants.UserId);
