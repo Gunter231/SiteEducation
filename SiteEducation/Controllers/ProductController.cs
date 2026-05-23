@@ -3,17 +3,17 @@ using SiteEducation.Models;
 using SiteEducation.Repositories;
 namespace SiteEducation.Controllers
 {
-    public class ProductController : Controller
+    public class ProductController(IProductsRepository productsRepository) : Controller
     {
         public IActionResult Index(int id)
         {
-            var product = ProductsRepository.TryGetById(id);
+            var product = productsRepository.TryGetById(id);
             return View(product);
         }
         public IActionResult Add(string name, decimal cost, string description)
         {
-            ProductsRepository.Add(name, cost, description);
-            var products = ProductsRepository.GetAll;
+            productsRepository.Add(name, cost, description);
+            var products = productsRepository.GetAll;
             return RedirectToAction("Index", "Home");
         }
     }
