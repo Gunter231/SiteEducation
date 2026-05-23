@@ -14,7 +14,7 @@ namespace SiteEducation.Controllers
         }
 
         [HttpPost]
-        public IActionResult Buy()
+        public IActionResult Buy(DeliveryUser deliveryUser)
         {
             var cart = cartsRepository.TryGetByUserId(Constants.UserId);
             if (cart is null)
@@ -24,7 +24,8 @@ namespace SiteEducation.Controllers
             var order = new Order
             {
                 UserId = Constants.UserId,
-                Items = cart.Items
+                Items = cart.Items,
+                DeliveryUser = deliveryUser,
             };
 
             ordersRepository.Add(order);

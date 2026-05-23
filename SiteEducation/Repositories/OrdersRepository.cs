@@ -7,8 +7,11 @@ namespace SiteEducation.Repositories
         public readonly List<Order> _orders = [];
         public void Add(Order order)
         {
-            order.Id = order.Id;
+            order.Id = Guid.NewGuid();
+            order.DateCreationTime = DateTime.Now;
+            order.DeliveryUser.Id = Guid.NewGuid();
             _orders.Add(order);
+           
         }
     }
 }
